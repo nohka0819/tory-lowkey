@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Happy White Day</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Pretendard', sans-serif;
+background:linear-gradient(135deg,#ffe6f0,#ffffff);
+text-align:center;
+color:#444;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+padding:60px 20px;
+}
+
+h1{
+font-size:48px;
+color:#ff5c8a;
+}
+
+.message{
+font-size:20px;
+line-height:1.8;
+margin-top:30px;
+}
+
+.heart{
+font-size:40px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%{transform:scale(1)}
+50%{transform:scale(1.2)}
+100%{transform:scale(1)}
+}
+
+button{
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff5c8a;
+color:white;
+cursor:pointer;
+margin:20px;
+transition:transform 0.2s;
+}
+
+.hidden{
+display:none;
+margin-top:30px;
+font-size:22px;
+}
+
+.buttons{
+margin-top:40px;
+position:relative;
+height:150px;
+}
+
+#noBtn{
+position:absolute;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy White Day 🤍</h1>
+
+<div class="heart">💗</div>
+
+<div class="message">
+헌영이와 함께하는 하루하루가<br>
+나에게는 가장 특별한 선물이야
+</div>
+
+<div class="buttons">
+
+<button onclick="showMessage()">YES ❤️</button>
+
+<button id="noBtn">NO 😢</button>
+
+</div>
+
+<div id="secret" class="hidden">
+올해도, 내년에도<br>
+내 옆에 있어줄래?<br><br>
+사랑해 🤍
+</div>
+
+</div>
+
+<script>
+
+function showMessage(){
+document.getElementById("secret").style.display="block";
+}
+
+const noBtn=document.getElementById("noBtn");
+
+let scale=1;
+
+noBtn.addEventListener("mouseover",()=>{
+
+// 버튼 이동
+const x=Math.random()*300-150;
+const y=Math.random()*200-100;
+
+// 점점 작아짐
+scale-=0.1;
+if(scale<0.2) scale=0.2;
+
+noBtn.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
+
+});
+
+</script>
+
+</body>
+</html>
